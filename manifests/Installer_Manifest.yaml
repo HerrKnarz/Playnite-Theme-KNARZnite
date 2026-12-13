@@ -1,5 +1,14 @@
 AddonId: KNARZnite_68cee656-e677-42ab-a33e-9d9e6dfbefb9
 Packages:
+  - Version: 2.12.0
+    RequiredApiVersion: 2.10
+    ReleaseDate: 2026-12-13
+    PackageUrl: https://github.com/HerrKnarz/Playnite-Theme-KNARZnite/releases/download/2.12.0/KNARZnite_68cee656-e677-42ab-a33e-9d9e6dfbefb9_2_12_0.pthm
+    Changelog:
+      - Added DuplicateHider indicators to the covers in Grid View. They only appear when hovering the cover and allow for easy sselection of the desired copy.
+      - Made logo and cover on the background image click through, so the context menu and duplicate hider icons work better
+      - Removed ImageRotater controls, since the addon now works without them.
+      - Fixed some quirks with the background image
   - Version: 2.11.0
     RequiredApiVersion: 2.10
     ReleaseDate: 2026-10-21
