@@ -5,6 +5,7 @@
     <sys:Double x:Key="DetailsViewDetailsMaxWidth">1024</sys:Double>
     <sys:Boolean x:Key="DetailsViewCoverDisplayLibraryBanner">True</sys:Boolean>
     <sys:Boolean x:Key="DetailsViewAllowUseOfLogos">True</sys:Boolean>
+    <sys:Double x:Key="DetailsViewVerticalLogoOffset">20</sys:Double>
     <sys:Boolean x:Key="DetailsViewHideGameNameIfLogoVisible">True</sys:Boolean>
     <sys:Boolean x:Key="DetailsViewLibraryGameShowFavorite">True</sys:Boolean>
     <sys:Boolean x:Key="DetailsViewHideIconInTabHeader">False</sys:Boolean>

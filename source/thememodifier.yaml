@@ -11,6 +11,7 @@ Constants:
 - DetailsViewDetailsMaxWidth(1024,2400): 'Maximum width of details'
 - DetailsViewCoverDisplayLibraryBanner: 'Show banners (Requires ThemeExtras extension)'
 - DetailsViewAllowUseOfLogos: 'Allow use of logos (Requires Extra Metadata Loader extension)'
+- DetailsViewVerticalLogoOffset(0,500): 'Vertical offset from the bottom to display the logo. Useful to better align the logo with the cover image'
 - DetailsViewHideGameNameIfLogoVisible: 'Hide game name if logo is visible'
 - DetailsViewHideIconInTabHeader: 'Hide icon in details tab header'
 - DetailsViewHideTextInTabHeader: 'Hide text in details tab header'

@@ -88,21 +88,14 @@
                                                     Tag="{DynamicResource GridViewCoverDisplayLibraryBanner}"
                                                     HorizontalAlignment="Center"
                                                     Visibility="{Binding Tag, RelativeSource={RelativeSource Self}, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                    <Grid>
-                                        <Image Name="PART_ImageCover"
-                                               Height="{Settings GridItemHeight}"
-                                               SnapsToDevicePixels="True"
-                                               RenderOptions.BitmapScalingMode="Fant"
-                                               StretchDirection="Both"
-                                               HorizontalAlignment="Center"
-                                               VerticalAlignment="Top"
-                                               Stretch="{Settings CoverArtStretch}" />
-                                        <ContentControl x:Name="ImageRotater_Cover"
-                                                        Height="{Settings GridItemHeight}"
-                                                        RenderOptions.BitmapScalingMode="Fant"
-                                                        HorizontalAlignment="Center"
-                                                        VerticalAlignment="Top" />
-                                    </Grid>
+                                    <Image Name="PART_ImageCover"
+                                           Height="{Settings GridItemHeight}"
+                                           SnapsToDevicePixels="True"
+                                           RenderOptions.BitmapScalingMode="Fant"
+                                           StretchDirection="Both"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Top"
+                                           Stretch="{Settings CoverArtStretch}" />
                                 </StackPanel>
 
                                 <Border Background="#99000000"
@@ -190,20 +183,34 @@
                                          HorizontalAlignment="Center"
                                          Name="GameControls"
                                          Visibility="Collapsed">
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal"
+                                                Background="#77000000">
                                         <Button Name="PART_ButtonPlay"
                                                 Style="{StaticResource SimpleButton}"
-                                                Margin="20,0,2,5"
+                                                Margin="20,5,2,5"
                                                 VerticalAlignment="Center"
                                                 Content="&#xec74;"
                                                 FontFamily="{StaticResource FontIcoFont}" />
                                         <Button Name="PART_ButtonInfo"
                                                 Style="{StaticResource SimpleButton}"
-                                                Margin="2,0,20,5"
+                                                Margin="2,5,20,5"
                                                 VerticalAlignment="Center"
                                                 Content="&#xef4f;"
                                                 FontFamily="{StaticResource FontIcoFont}" />
                                     </StackPanel>
+                                </Viewbox>
+
+                                <Viewbox VerticalAlignment="Top"
+                                         HorizontalAlignment="Right"
+                                         Name="DuplicateControls"
+                                         Visibility="Collapsed"
+                                         Height="{Binding ElementName=ThemeExtras_Banner, Path=ActualHeight}">
+                                    <Grid>
+                                        <ContentControl x:Name="DuplicateHider_SourceSelector"
+                                                        Visibility="Collapsed"
+                                                        Margin="30"
+                                                        RenderOptions.BitmapScalingMode="Fant" />
+                                    </Grid>
                                 </Viewbox>
                             </Grid>
 
@@ -409,6 +416,12 @@
                             <Setter Property="Visibility"
                                     Value="Visible"
                                     TargetName="GameControls" />
+                            <Setter Property="Visibility"
+                                    Value="Visible"
+                                    TargetName="DuplicateHider_SourceSelector" />
+                            <Setter Property="Visibility"
+                                    Value="Visible"
+                                    TargetName="DuplicateControls" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -556,73 +569,6 @@
                 </DataTrigger.ExitActions>
             </DataTrigger>
         </Style.Triggers>
-    </Style>
-
-    <Style x:Key="DuplicateHider_IconContentControlStyle1"
-           BasedOn="{StaticResource {x:Type ContentControl}}"
-           TargetType="ContentControl">
-        <Setter Property="BorderBrush"
-                Value="{x:Null}" />
-        <Setter Property="Foreground"
-                Value="{x:Null}" />
-        <Setter Property="Background"
-                Value="{x:Null}" />
-        <Setter Property="Padding"
-                Value="0,0,0,0" />
-        <Setter Property="Margin"
-                Value="0,0,0,0" />
-        <Setter Property="BorderThickness"
-                Value="0,0,0,0" />
-        <Setter Property="HorizontalAlignment"
-                Value="Stretch" />
-        <Setter Property="VerticalAlignment"
-                Value="Center" />
-        <Setter Property="ClipToBounds"
-                Value="False" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate>
-                    <Grid>
-                        <Border x:Name="IconBackground"
-                                CornerRadius="8"
-                                Background="{DynamicResource OpaqueGrayHighlightBrush}"
-                                Opacity="0.0"
-                                Visibility="Hidden">
-                        </Border>
-                        <Image Source="{Binding Icon}"
-                               RenderOptions.BitmapScalingMode="Fant"
-                               Margin="3"
-                               Opacity="0.95" />
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver"
-                                 Value="True">
-                            <Setter Property="Border.Visibility"
-                                    Value="Visible"
-                                    TargetName="IconBackground" />
-                            <Setter Property="Border.Background"
-                                    Value="{DynamicResource OpaqueGrayHighlightBrush}"
-                                    TargetName="IconBackground" />
-                            <Setter Property="Border.Opacity"
-                                    Value="0.75"
-                                    TargetName="IconBackground" />
-                        </Trigger>
-                        <DataTrigger Binding="{Binding IsCurrent}"
-                                     Value="True">
-                            <Setter Property="Border.Visibility"
-                                    Value="Visible"
-                                    TargetName="IconBackground" />
-                            <Setter Property="Border.Background"
-                                    Value="{DynamicResource OpaqueGrayHighlightBrush}"
-                                    TargetName="IconBackground" />
-                            <Setter Property="Border.Opacity"
-                                    Value="1"
-                                    TargetName="IconBackground" />
-                        </DataTrigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
     </Style>
 
     <Style TargetType="Border"

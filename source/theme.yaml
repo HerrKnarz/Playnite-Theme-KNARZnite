@@ -2,7 +2,7 @@ ThemeApiVersion: 2.10.0
 Id: KNARZnite_68cee656-e677-42ab-a33e-9d9e6dfbefb9
 Name: KNARZnite
 Author: HerrKnarz
-Version: 2.11.0
+Version: 2.12.0
 Links:
 - Name: GitHub
   Url: https://github.com/HerrKnarz/Playnite-Theme-KNARZnite
@@ -10,3 +10,5 @@ Links:
   Url: https://github.com/HerrKnarz/Playnite-Theme-KNARZnite/issues
 - Name: Support (Discord)
   Url: https://discord.com/channels/365863063296933888/808419347105447957
+- Name: Ko-fi (Tips and Donations)
+  Url: https://ko-fi.com/herrknarz
